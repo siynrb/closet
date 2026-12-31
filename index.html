@@ -68,11 +68,6 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;margin-bottom:6px;background:var(--line)}
 .stagger .card{animation:rise .5s var(--spring) backwards}
 #closet .pill{margin-top:auto}
-
-/* GitHub version */
-#home .chat{display:none}
-#home .tiles{margin-bottom:auto}
-label.line{cursor:pointer}
 </style>
 <div class="app">
 <main>
@@ -698,6 +693,23 @@ html.glass .budget{background-color:color-mix(in srgb,var(--card) var(--solid),t
 #home .today{margin-top:auto}
 #home .today:not([hidden])~.tiles{margin-top:0}
 #home .chat{margin-bottom:auto}
+</style>
+<style>
+/* GitHub version */
+#home .chat{display:none}
+#home .tiles{margin-bottom:auto}
+label.line{cursor:pointer}
+/* picture and buttons are one size, with three equal spaces: date, picture, buttons, tab bar */
+#home{--gap:clamp(18px,6.8vh,60px);padding-bottom:var(--gap)}
+#home .frame{flex:1 1 0;align-self:stretch;width:auto;aspect-ratio:auto;min-height:96px;margin:calc(var(--gap) - 2px) 0 0;border-radius:26px}
+#home .tiles{flex:1 1 0;min-height:160px;margin:var(--gap) 0 0;grid-template-rows:repeat(2,minmax(0,1fr))}
+#home .tile{height:auto;min-height:0}
+/* today’s outfit sits inside the middle space, so nothing else moves */
+#home .today{height:calc(var(--gap) - 8px);min-height:0;margin:4px auto}
+#home .today.has{height:calc(var(--gap) - 6px);margin:3px auto;padding:2px 18px 2px 6px;border-radius:30px}
+#home .today .mini{width:calc(var(--gap) - 12px);height:calc(var(--gap) - 12px);border-radius:10px}
+#home .today small,#home .today b{line-height:1.2}
+#home .today:not([hidden])~.tiles{margin-top:0}
 </style>
 <script type="text/plain" id="app-src">
 const $ = (id) => document.getElementById(id);
